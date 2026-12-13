@@ -48,6 +48,8 @@ for nb_path in nbs:
     n_checks = n_todo = 0
     for i, cell in enumerate(nb.get("cells", [])):
         src = "".join(cell.get("source", []))
+        if "ฉบับเฉลย" in src:
+            err(f"{rel} เซลล์ {i}: พบคำว่า 'ฉบับเฉลย' — นี่คือไฟล์เฉลย!")
         if cell.get("cell_type") != "code":
             continue
         if cell.get("outputs"):
@@ -55,7 +57,7 @@ for nb_path in nbs:
         for bad in FORBIDDEN_CODE:
             if bad in src:
                 err(f"{rel} เซลล์ {i}: พบโค้ดที่ไม่ควรอยู่ในฉบับนักศึกษา `{bad}`")
-        n_todo += src.count("✏️")
+        n_todo += len(re.findall(r"(=\s*None\s*#\s*✏️|#\s*✏️\s*(เขียน|สร้าง|ลอง))", src))
         try:
             tree = ast.parse(src)
         except SyntaxError:
@@ -67,8 +69,8 @@ for nb_path in nbs:
                 if not (isinstance(key, ast.Constant) and isinstance(key.value, str) and HASH.match(key.value)):
                     err(f"{rel} เซลล์ {i} บรรทัด {node.lineno}: check() ไม่ได้ใช้รหัส hash — คำตอบอาจหลุด")
     print(f"✔ {rel}: ตัวตรวจ {n_checks} จุด · ช่องแบบฝึก {n_todo} ช่อง")
-    if n_todo == 0:
-        err(f"{rel}: ไม่พบช่องแบบฝึก ✏️ — อาจเป็นฉบับเฉลย")
+    if n_todo < 3:
+        err(f"{rel}: พบช่องแบบฝึกที่ยังว่าง (None  # ✏️) แค่ {n_todo} ช่อง — อาจเป็นฉบับเฉลย")
 
 # 4 · ลิงก์ภายใน markdown ---------------------------------------------------
 LINK = re.compile(r"\]\(([^)\s]+)\)")
