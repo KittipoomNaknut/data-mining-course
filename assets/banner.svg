@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="ขุดทองจากข้อมูล: จุดข้อมูลสีน้ำเงินจำนวนมาก มีไม่กี่จุดเป็นสีทอง">
+  <defs>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="7" fill="#2E4170"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="300" fill="#14213D"/>
+  <rect x="640" width="560" height="300" fill="url(#dots)"/>
+  <g fill="#F2B134">
+    <circle cx="740" cy="60" r="12"/><circle cx="900" cy="140" r="15"/><circle cx="1060" cy="60" r="12"/>
+    <circle cx="820" cy="220" r="12"/><circle cx="1140" cy="220" r="12"/><circle cx="980" cy="260" r="10"/>
+  </g>
+  <text x="60" y="118" font-family="Kanit, Sarabun, Tahoma, sans-serif" font-size="30" font-weight="600" fill="#F2B134" letter-spacing="3">DATA MINING</text>
+  <text x="60" y="190" font-family="Kanit, Sarabun, Tahoma, sans-serif" font-size="64" font-weight="700" fill="#FBF8F1">ขุดทองจากข้อมูล</text>
+  <text x="60" y="240" font-family="Sarabun, Tahoma, sans-serif" font-size="24" fill="#C9D3E6">Python · pandas · scikit-learn บน Google Colab</text>
+</svg>

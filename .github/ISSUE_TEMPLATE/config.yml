@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 คำถามที่พบบ่อย (FAQ)
+    url: https://github.com/KittipoomNaknut/data-mining-course/blob/main/docs/faq.md
+    about: ลองดูตรงนี้ก่อน คำถามส่วนใหญ่มีคำตอบแล้ว

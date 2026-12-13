@@ -1,0 +1,22 @@
+name: "🐞 แจ้งปัญหาในเนื้อหา"
+description: ตัวตรวจผิด ลิงก์เสีย ข้อมูลดาวน์โหลดไม่ได้ หรือเนื้อหาผิด
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: ไฟล์ / ตำแหน่ง
+      placeholder: "เช่น notebooks/Part3_Pandas.ipynb แบบฝึก 6.2 หรือ docs/03-pandas.md"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: ปัญหาคืออะไร
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: ควรเป็นอย่างไร

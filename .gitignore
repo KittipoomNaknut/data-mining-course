@@ -1,0 +1,25 @@
+# งานที่ notebook สร้างขึ้นตอนรันในเครื่อง
+DataMining_Workspace/
+figures/
+*.png
+!assets/*.png
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 🔒 กันเฉลยหลุดขึ้น repo
+*Solution*
+*solution*
+*เฉลย*
+*_answers*
+build*.py
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

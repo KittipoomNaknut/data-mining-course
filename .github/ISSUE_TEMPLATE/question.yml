@@ -1,0 +1,36 @@
+name: "❓ ถามคำถาม / ติดปัญหา"
+description: ติดตรงไหนในแบบฝึก หรือรันแล้ว Error
+title: "[Part ?] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ขอบคุณที่ถาม 🙏 ก่อนส่ง ลองดู [FAQ](https://github.com/KittipoomNaknut/data-mining-course/blob/main/docs/faq.md) ก่อนนะ
+        ⚠️ **อย่าแปะโค้ดคำตอบแบบฝึกทั้งข้อ** ให้เล่าว่าลองอะไรไปแล้ว
+  - type: dropdown
+    id: part
+    attributes:
+      label: Part ไหน
+      options: ["Part 1", "Part 2", "Part 3", "Part 4", "อื่นๆ"]
+    validations:
+      required: true
+  - type: input
+    id: exercise
+    attributes:
+      label: แบบฝึก / บทที่
+      placeholder: "เช่น 4.3 หรือ บทที่ 6"
+  - type: textarea
+    id: problem
+    attributes:
+      label: เกิดอะไรขึ้น
+      description: แปะข้อความ Error (บรรทัดสุดท้ายสำคัญที่สุด) หรือสิ่งที่ตัวตรวจแสดง
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: ลองทำอะไรไปแล้วบ้าง
+    validations:
+      required: true
